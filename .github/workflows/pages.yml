@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
         env:
           VITE_API_ORIGIN: https://project.r567tw.cc
-          VITE_SHORT_URL_BASE: https://project.r567tw.cc/s
+          VITE_SHORT_URL_BASE: https://s.r567tw.cc
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
