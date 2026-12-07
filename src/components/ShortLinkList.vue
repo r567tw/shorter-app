@@ -6,6 +6,11 @@ import { shortLink } from '../api.js'
 defineProps(['urls', 'loading', 'listError', 'deleteError', 'status', 'total', 'page', 'lastPage', 'busy', 'deletingId'])
 const qrDialog = ref(null)
 const emit = defineEmits(['load', 'focus-create', 'copy', 'delete'])
+const expirationFormatter = new Intl.DateTimeFormat('zh-TW', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  hourCycle: 'h23',
+})
 </script>
 
 <template>
@@ -32,6 +37,9 @@ const emit = defineEmits(['load', 'focus-create', 'copy', 'delete'])
           <a :href="shortLink(item.short)" target="_blank" rel="noopener noreferrer">{{ shortLink(item.short) }}</a>
           <span :title="item.url">{{ item.url }}</span>
           <span v-if="item.expires_at === null">永不過期</span>
+          <span v-else-if="item.expires_at">
+            到期時間 <time :datetime="item.expires_at">{{ expirationFormatter.format(new Date(item.expires_at)) }}</time>
+          </span>
           <span v-if="item.visit_count != null">{{ item.visit_count }} 次造訪</span>
         </div>
         <div class="link-actions">
