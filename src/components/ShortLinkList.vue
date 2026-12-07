@@ -17,7 +17,7 @@ const expirationFormatter = new Intl.DateTimeFormat('zh-TW', {
   <section class="links-section" aria-labelledby="links-title" :aria-busy="loading">
     <div class="section-heading">
       <h2 id="links-title">我的短網址</h2>
-      <span v-if="!listError && !loading" class="count">{{ total }} 筆未過期</span>
+      <span v-if="!listError && !loading" class="count">共 {{ total }} 筆</span>
     </div>
     <p v-if="status" class="copy-status" role="status">{{ status }}</p>
     <p v-if="deleteError" class="error" role="alert">{{ deleteError }}</p>
